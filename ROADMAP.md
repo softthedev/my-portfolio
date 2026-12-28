@@ -44,6 +44,10 @@ Done when: a stranger can open the live site, see real work, and contact me.
 
 **Time:** 1–2 weeks, about 2 hours a day.
 
+**Step-by-step guide:**
+- [Part 1 — setup, search box, weather components](guides/01-weather-app.md) (Steps 1–7)
+- [Part 2 — real data, saved city, styles, README, live link](guides/01-weather-app-part-2.md) (Steps 8–14)
+
 **What it proves to an employer:** I can call an API, wait for it, show errors, and handle user input.
 
 **README must show:** one screenshot, live link, what it does, what API I used, how to run it, what I learned.

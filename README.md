@@ -1,663 +1,799 @@
-# My Portfolio — a React website, explained from the start
+# My Portfolio — HTML, CSS and JavaScript, explained from the start
 
-This is my personal portfolio website. It is built with **React** and **Vite**.
-This file explains the whole project in simple words: the files, what each file
-does, how the code becomes a website, and how to change it.
+This is my personal portfolio website. It is built with plain **HTML, CSS and
+JavaScript**. There is no React, no npm and no build step. Open `index.html`
+and the site works.
 
-It is written for a beginner. You do not need to know React to read it.
+The design and the words are the same as the React version. The React code is
+not lost: it is saved on a branch called `react-version` in this repo.
+
+This file explains the whole project in simple words: the files, how the page
+works, and how to change it. It is written for a beginner. You do not need to
+know JavaScript to read it.
 
 ---
 
 ## 1. The short version
 
-When you run `npm run dev` and open `http://localhost:3000`, this happens:
+When the page opens, this happens:
 
-1. The browser loads `index.html`.
-2. `index.html` has one empty box: `<div id="root"></div>`.
-3. `index.html` loads `src/main.jsx`.
-4. `main.jsx` takes the component `App` and puts it inside that empty box.
-5. `App.jsx` shows 10 components one after the other: Nav, Hero, Services,
-   Work, Process, Pricing, About, Faq, Cta, Footer.
-6. Each component gets its text and links from `src/data/portfolio.js`.
-7. `src/styles.css` gives everything its colors, sizes, spacing and animation.
+1. The browser reads `index.html` from top to bottom. It shows the top bar, the
+   first screen, services, work, process, pricing, about, FAQ, contact and the
+   footer. All the text of those cards is in that one file.
+2. `css/style.css` gives everything its color, size, spacing and animation.
+3. At the bottom of `index.html` there are two script tags:
+   - `js/data.js` holds my name, initials, email, WhatsApp number, intro and
+     social links.
+   - `js/main.js` fills in those details and makes the page work:
+     it puts my name and contact links on the page, opens and closes the phone
+     menu, adds a background to the top bar after scrolling, fades sections in,
+     builds the project filter, opens and closes the FAQ answers, and shows the
+     year and the local time in the footer.
 
 That is the whole site. Everything else is detail.
 
 ---
 
-## 2. The tools, in plain words
+## 2. How to open it
 
-| Tool | What it is |
-| --- | --- |
-| **Node.js** | A program that runs JavaScript outside the browser. `npm` comes with it. |
-| **npm** | The package manager. It downloads code that other people wrote. |
-| **`package.json`** | The list of the project. It holds the name, the scripts (`dev`, `build`) and the packages we need. |
-| **`node_modules/`** | The folder where npm puts the downloaded packages. It is not on GitHub. It is made again by `npm install`. |
-| **`package-lock.json`** | A record of the exact package versions that were installed. |
-| **React** | A library that builds a page from small pieces called **components**. |
-| **Vite** | The build tool. It turns our files into a website. It starts the dev server. |
-| **JSX** | HTML-like code inside JavaScript. React converts it into normal JavaScript. |
+**On the phone (Acode or your file manager):**
 
----
+1. Open the `my-portfolio` folder.
+2. Tap `index.html`.
+3. Choose Chrome (or any browser).
 
-## 3. The first files, in order
+There is no server, no `npm install` and no `npm run dev`. The page works
+straight from the folder. Keep the `css/` and `js/` folders next to
+`index.html`, because the page looks for them.
 
-These are the files that start the project:
+**On a computer:** double-click `index.html`.
 
-### `package.json`
+**On the internet (GitHub Pages):** see section 13. Do not use the GitHub page
+that shows the code. Use the Pages link: it opens the real page.
 
-```json
-{
-  "name": "portfolio",
-  "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 3000",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 3000"
-  },
-  "dependencies": {
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.0.0"
-  }
-}
-```
-
-- `scripts` are the shortcut commands. `npm run dev` runs `vite --host 127.0.0.1 --port 3000`.
-- `dependencies` are the packages the site needs to work: React and React DOM
-  (React DOM puts React on the page).
-- `devDependencies` are the packages needed only while we build: Vite and its
-  React plugin (the plugin teaches Vite to read `.jsx` files).
-- `"type": "module"` lets us use `import` and `export` in every file.
-
-### `vite.config.js`
-
-```js
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-
-export default defineConfig({
-  plugins: [react()],
-  server: { host: '127.0.0.1', port: 3000 },
-  preview: { host: '127.0.0.1', port: 3000 },
-});
-```
-
-This is the settings file for Vite. It turns on the React plugin and says the
-dev server must listen on this computer only (`127.0.0.1`), on port `3000`.
-
-**Why not `0.0.0.0`?** `0.0.0.0` means "other devices on the network can open
-the site too". To print the link for those devices, Vite asks Android for the
-list of network addresses. Android blocks that call for apps (error 13), and
-Vite crashes. With `127.0.0.1`, Vite does not need that list. If you ever need
-other devices to open the site, run `npm run dev -- --host 0.0.0.0`.
-
-### `index.html`
-
-```html
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-```
-
-- `<div id="root"></div>` is the empty box.
-- `<script ... src="/src/main.jsx">` loads our JavaScript.
-- The `<head>` sets the page title, the description, the favicon (the small
-  icon in the browser tab) and the Google Fonts links: **Fraunces** for
-  headings, **Inter Tight** for body text, **Caveat** for the handwritten
-  notes.
-
-### `src/main.jsx`
-
-```jsx
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import App from './App.jsx';
-import './styles.css';
-
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-);
-```
-
-- It finds the `root` box and renders `<App />` inside it.
-- `StrictMode` is a React helper. It warns about common mistakes while you
-  develop. It does nothing on the live site.
-- `import './styles.css'` loads the whole stylesheet. Vite adds it to the page.
-
-### `src/App.jsx`
-
-```jsx
-export default function App() {
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Services />
-        <Work />
-        <Process />
-        <Pricing />
-        <About />
-        <Faq />
-        <Cta />
-      </main>
-      <Footer />
-    </>
-  );
-}
-```
-
-`App` is the top component. It shows each section in order. `<>...</>` is a
-**fragment**: it groups elements without adding an extra `<div>` to the page.
+The fonts come from Google Fonts, so they need the internet. Offline, the page
+uses Georgia and the system fonts. It still works.
 
 ---
 
-## 4. The folders and files
+## 3. The files
 
 ```
 my-portfolio/
-├── index.html                  Page shell. Loads main.jsx.
-├── package.json                Name, scripts, packages.
-├── package-lock.json           Exact package versions.
-├── vite.config.js              Vite settings (React plugin, host, port).
-├── README.md                   This file.
-└── src/
-    ├── main.jsx                Entry point. Renders <App /> into #root.
-    ├── App.jsx                 Puts all sections together in order.
-    ├── styles.css              All styling: colors, layout, animation, mobile.
-    ├── data/
-    │   └── portfolio.js        ALL the content: text, links, prices, projects.
-    ├── hooks/
-    │   └── useReveal.jsx       Scroll-in animation helper (useReveal, Reveal).
-    └── components/
-        ├── Nav.jsx             Top bar, links, mobile menu, WhatsApp link.
-        ├── Hero.jsx            First screen, stats, moving text strip (Marquee).
-        ├── Services.jsx        "What I do" cards.
-        ├── Work.jsx            Dark project grid with tag filters.
-        ├── Process.jsx         Four steps.
-        ├── Pricing.jsx         Three packages.
-        ├── About.jsx           Photo block, bio, skill chips, social links.
-        ├── Faq.jsx             Questions that open and close.
-        ├── Cta.jsx             "Let's build it" contact block.
-        └── Footer.jsx          Links, email, local time, copyright.
+├── index.html          The page: every section and its text.
+├── css/
+│   └── style.css       The look: colors, layout, phone rules.
+├── js/
+│   ├── data.js         My details: name, email, WhatsApp, socials.
+│   └── main.js         The behaviour: menu, filters, FAQ, clock.
+├── README.md           This file.
+├── ROADMAP.md          My 5-project plan.
+└── guides/             Extra guides (the weather app).
 ```
+
+Where to change what:
+
+| I want to change | File |
+| --- | --- |
+| Name, initials, role, city, email, WhatsApp number, WhatsApp message, intro, availability, social links, time zone | `js/data.js` |
+| First-screen title, the three numbers, service cards, projects, process steps, prices, FAQ, skill chips | `index.html` |
+| Colors, fonts, spacing, round corners | `css/style.css` (the `:root` block at the top) |
+| What the buttons, menu and clock do | `js/main.js` |
 
 ---
 
-## 5. The content file: `src/data/portfolio.js`
+## 4. What changed from the React version
 
-This is the only file you edit to change words, links and numbers. It holds
-nine lists and objects, and each one is **exported** so components can import it:
+| React version (old) | This version (now) |
+| --- | --- |
+| Needed Node.js, `npm install`, a dev server (`npm run dev`) and a build (`npm run build`) | Needs only a browser. Open `index.html` |
+| One component file per section (`Nav.jsx`, `Hero.jsx`, ...) | One `index.html` with all sections in order |
+| Content in `src/data/portfolio.js` | Personal details in `js/data.js`; card text in `index.html` |
+| React did the menu, filters, FAQ and animations with state and effects | Plain JavaScript in `js/main.js` does the same work |
 
-| Name | Used by | Holds |
+Why: I am still learning JavaScript. This version needs only HTML, CSS and
+JavaScript, and I can read every line. The old React files are on the
+`react-version` branch. When I learn React, I can compare the two.
+
+---
+
+## 5. The course I follow
+
+- **Playlist:** Bro Code, "JavaScript tutorial for beginners" (80 videos):
+  https://youtube.com/playlist?list=PLZPZq0r_RZOO1zkgO4bIdfuLpizCeHYKv
+
+Watch in order. Use this site as practice: every main topic appears in the
+code. The numbers below are the video numbers.
+
+| Topic in this project | Where it is used | Video |
 | --- | --- | --- |
-| `profile` | Nav, Hero, About, Cta, Footer | Name, initials, role, location, email, WhatsApp number, intro, socials |
-| `stats` | Hero | Three numbers under the intro |
-| `skills` | About | Skill chips |
-| `services` | Services | Six service cards |
-| `projects` | Work | Project cards |
-| `processSteps` | Process | Four steps |
-| `packages` | Pricing | Three price plans |
-| `faqs` | Faq | Questions and answers |
-| `marqueeItems` | Hero | Words in the moving strip |
+| Variables (`let`, `const`) | `main.js`, `data.js` | #2, #6 |
+| Numbers and Math | card numbers, year | #3, #8 |
+| Strings (text) and joining text | `waLink`, `renderSocials` | #14, #15, #16 |
+| `if / else` and comparisons | menu, FAQ, filters | #10 |
+| Functions | `waLink`, `fillProfile`, all `init...` functions | #22 |
+| Arrays | `profile.socials`, `tags` | #25 |
+| `forEach` (do something for each item) | filters, socials, reveal | #32 |
+| `filter` (keep matching items) | idea behind the project filter | #34 |
+| Arrow functions (`=>`) | shorter way to write the callbacks here | #37 |
+| Objects | `profile`, one project | #38 |
+| Arrays of objects | `profile.socials` | #48 |
+| The Date object | footer year and time | #51 |
+| The DOM (the page as JS sees it) | all `document...` lines | #63 |
+| Finding elements (`querySelector`) | top of every function | #64 |
+| Creating and adding HTML | filter buttons, social links | #66 |
+| Click and scroll events | menu, FAQ, nav background | #67 |
+| Show and hide HTML | project cards, FAQ answers | #69 |
+| `classList` and attributes | `is-open`, `is-visible`, `aria-*` | #71 |
 
-Example: one project in the `projects` list.
+**Not in the playlist** (explained in section 8): `encodeURIComponent`,
+`dataset` and `data-*` attributes, `IntersectionObserver`, `matchMedia`,
+`setInterval`, `Intl.DateTimeFormat`, `hidden` as a property, and `aria-*`
+attributes.
 
-```js
-{
-  no: '01',
-  title: 'Bloom Store',
-  kicker: 'Client project · Online store',
-  desc: 'A modern store for a fashion brand with collections, cart and online payment.',
-  tag: 'E-commerce',
-  domain: 'bloomstore.example.com',
-  url: 'https://example.com/',
-  hue: 222,
-}
-```
-
-- `tag` becomes the filter button text. New tags make new buttons by themselves.
-- `url` is where "Visit live site" goes.
-- `hue` (0–360) sets the color of the fake browser preview. The previews are
-  generated from this number. They are not real screenshots.
-
-**Important:** all current text is sample content ("Your Name", projects,
-prices, FAQ). Replace it with your real details. Do not change the property
-names on the left of the `:` (like `title` or `url`), only the values.
+`localStorage` is not in the playlist either (the closest video is #78,
+cookies). This version does not use it.
 
 ---
 
-## 6. React building blocks, with real examples from this code
+## 6. HTML from zero
 
-**Component** — a JavaScript function that returns JSX. Its name starts with a
-capital letter. Example: `Services`.
+HTML is the text of the page inside **tags**. A tag is a name inside angle
+brackets. Most tags come in pairs: an opening tag and a closing tag. The
+opening tag, its content and the closing tag together are an **element**.
 
-```jsx
-export default function Services() {
-  return (
-    <section className="section" id="services">
-      ...
-    </section>
-  );
-}
+```html
+<a href="#work" class="btn btn--ghost">Explore my work</a>
 ```
 
-`export default` makes the function available to other files.
+- `a` is the tag name. This element is a link.
+- `href="#work"` and `class="btn btn--ghost"` are **attributes**. They give
+  extra information.
+- `Explore my work` is the text the visitor sees.
+- Attributes sit in the opening tag only.
 
-**Import** — how a file uses another file.
+**Three kinds of names in the class attribute:**
 
-```jsx
-import { services } from '../data/portfolio.js';   // data (named export)
-import { Reveal } from '../hooks/useReveal.jsx';   // a helper component
+- `class="service"` is for CSS. Many elements can share one class. CSS uses a
+  dot: `.service { ... }`.
+- `id="work"` is for a jump link and for JavaScript. An id must be unique on the
+  page. A link `href="#work"` jumps to the element with `id="work"`. CSS uses
+  `#work`, but I almost never style by id.
+- `data-*` attributes are my own labels for JavaScript. The browser does not
+  use them. Examples in this site:
+  - `data-reveal`: fade this in when it is reached.
+  - `data-tag="Business"`: the project filter group.
+  - `data-profile="name"`: put `profile.name` here (from `data.js`).
+  - `data-wa`: this link goes to WhatsApp.
+  - `data-email`: this link goes to my email.
+  - `data-socials` and `data-socials="arrow"`: add the social links here.
+  - `data-nav`, `data-nav-toggle`, `data-nav-panel`: the top bar, the menu
+    button and the menu panel.
+  - `data-filters`: the box where the filter buttons are added.
+  - `data-year` and `data-time`: the year and the clock in the footer.
+
+A `data-wa` attribute with no value has an empty string as its value. That is
+normal HTML.
+
+**The page skeleton:**
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    ... title, description, fonts, CSS link ...
+  </head>
+  <body>
+    ... everything the visitor sees ...
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
 ```
 
-`../` means "go up one folder" (from `components/` to `src/`).
-`{ services }` with braces is a **named export**. A name without braces is a
-**default export**.
+`<head>` holds information about the page. `<body>` holds what you see. The
+CSS file is linked in the head:
 
-**JSX** — HTML-like code inside JavaScript. Two differences from HTML:
-
-- `class` becomes `className`. `for` becomes `htmlFor`.
-- JavaScript goes inside curly braces: `{s.title}`.
-
-```jsx
-<h3>{s.title}</h3>
-<p>{s.desc}</p>
+```html
+<link rel="stylesheet" href="css/style.css" />
 ```
 
-**Render a list with `.map()`** — `.map()` makes a new list. For each item it
-returns one piece of JSX.
+**Tags I use in `index.html`:**
 
-```jsx
-{services.map((s, i) => (
-  <Reveal as="article" className="service" key={s.no} style={{ transitionDelay: `${i * 50}ms` }}>
-    <h3>{s.title}</h3>
-    <p>{s.desc}</p>
-  </Reveal>
-))}
-```
+| Tag | What it is |
+| --- | --- |
+| `<header>`, `<main>`, `<section>`, `<footer>` | Big page areas: top bar, the main content, one section, the footer |
+| `<nav>` | A group of navigation links |
+| `<article>` | One independent card (a service, a project, a price plan) |
+| `<h1>`, `<h2>`, `<h3>`, `<h4>` | Headings, from the biggest (`h1`) to smaller |
+| `<p>` | A paragraph |
+| `<a>` | A link |
+| `<button>` | A button that runs JavaScript |
+| `<span>` | A small piece of text with no line break |
+| `<strong>`, `<em>` | Bold and italic words |
+| `<ul>`, `<ol>`, `<li>` | Bullet list, numbered list, one item |
+| `<dl>`, `<dt>`, `<dd>` | A list of name and value pairs (the three numbers on the first screen) |
+| `<small>` | Small text |
+| `<div>` | A box that groups other elements for layout |
 
-`key` must be unique for each item. React uses it to track items when the list
-changes. `i` is the position (0, 1, 2...). The code uses it to make each card
-appear a little later: 0ms, 50ms, 100ms...
+**Special characters (entities):** some characters are written with a code so
+the browser never confuses them with HTML.
 
-**Props** — inputs you give to a component. `Reveal` takes props: `as` (which
-tag to use), `className`, `children` (what is inside the tag), and the rest.
-
-```jsx
-export function Reveal({ as: Tag = 'div', className = '', children, ...rest }) {
-  const [ref, visible] = useReveal();
-  return (
-    <Tag ref={ref} className={`reveal ${visible ? 'is-visible' : ''} ${className}`} {...rest}>
-      {children}
-    </Tag>
-  );
-}
-```
-
-`as: Tag = 'div'` means: rename the prop `as` to `Tag`, and use `div` if it is
-not given. Then `<Tag>` becomes `<article>` or `<div>` or `<li>`.
-
-**State with `useState`** — a value that changes while the page is open. When
-state changes, React updates the screen by itself.
-
-```jsx
-const [open, setOpen] = useState(false);   // value, setter, starting value
-```
-
-In `Faq.jsx`, `open` is the number of the open question. `useState(0)` means
-question 0 is open at first. Clicking the same question again sets it to `-1`
-(nothing open).
-
-```jsx
-onClick={() => setOpen(isOpen ? -1 : i)}
-```
-
-In `Work.jsx`, state keeps the active filter:
-
-```jsx
-const [active, setActive] = useState('All');
-const shown = active === 'All' ? projects : projects.filter((p) => p.tag === active);
-```
-
-`filter` keeps only the projects that match. `shown.map(...)` then renders only
-those. The button click calls `setActive(t)`, and the grid changes.
-
-In `Nav.jsx`, `open` shows or hides the mobile menu. The class changes with a
-ternary operator:
-
-```jsx
-className={`nav__toggle ${open ? 'is-open' : ''}`}
-```
-
-**Show something only when true** — the `&&` operator.
-
-```jsx
-{open && (
-  <div className="nav__panel" role="dialog" aria-label="Menu">
-    ...
-  </div>
-)}
-```
-
-**Events** — `onClick` runs a function when the user taps or clicks.
-
-```jsx
-<button type="button" onClick={() => setActive(t)}>
-```
-
-**`useEffect`** — run code after the component appears on screen. Also use it
-to clean up when the component goes away.
-
-```jsx
-useEffect(() => {
-  const onScroll = () => setScrolled(window.scrollY > 12);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  return () => window.removeEventListener('scroll', onScroll);
-}, []);
-```
-
-- `window.scrollY > 12` is true after the page scrolls down 12 pixels. Then the
-  nav gets the class `nav--scrolled` and gets a background.
-- The `return` function removes the listener. This prevents leaks.
-- `[]` at the end means: run this effect one time only.
-
-`Footer.jsx` uses `useEffect` with `setInterval` to refresh the local time
-every 30 seconds. It uses `Intl.DateTimeFormat` with the `timeZone` from
-`profile` (`Africa/Lagos`).
-
-**Custom hook** — `src/hooks/useReveal.jsx` puts React code that we want to use
-again into a function whose name starts with `use`.
-
-`useReveal` returns a `ref` (a pointer to a DOM element) and a `visible` flag.
-It uses `IntersectionObserver`, a browser tool that tells us when an element
-enters the screen. When it enters, `visible` becomes `true` and the element
-gets the class `is-visible`. The CSS moves it up and fades it in. Then the
-observer stops (`observer.disconnect()`), so it runs one time only.
-
-If the user has "reduce motion" turned on, the hook shows the element at once
-without animation.
-
-**A small helper** — `Nav.jsx` exports `waLink()`:
-
-```jsx
-export function waLink() {
-  return `https://wa.me/${profile.whatsapp}?text=${encodeURIComponent(profile.whatsappText)}`;
-}
-```
-
-Every WhatsApp button imports this function. Change the number or the message in
-one place, and all buttons update. `encodeURIComponent` makes the message safe
-for a URL (spaces become `%20`, and so on).
-
----
-
-## 7. The components, one by one
-
-| File | What it shows | React things it uses |
+| Code | Shows | Where |
 | --- | --- | --- |
-| `Nav.jsx` | Top bar: initials, name, links, "Let's talk" button, mobile menu | `useState`, `useEffect`, list with `.map`, `waLink` |
-| `Hero.jsx` | First screen: pill, big title, intro, buttons, stats, drawn browser card, moving strip (`Marquee`) | data import, `Marquee` component with props |
-| `Services.jsx` | Six service cards | `.map`, `Reveal` |
-| `Work.jsx` | Dark section: filter tabs and project cards | `useState`, `.filter`, `.map`, `Set` for tags, `Reveal` |
-| `Process.jsx` | Four numbered steps | `.map`, `Reveal` with `as="li"` |
-| `Pricing.jsx` | Three plans; the middle one is highlighted and dark | `.map`, class names from data flags, `Reveal` |
-| `About.jsx` | Portrait block with initials, bio, skill chips, social links | `profile`, `skills`, `waLink`, `Reveal` |
-| `Faq.jsx` | Question buttons that open one answer at a time | `useState`, `hidden`, `aria-expanded` |
-| `Cta.jsx` | Dark contact block with WhatsApp and email buttons | `waLink`, `Reveal` |
-| `Footer.jsx` | Big closing line, email, time, link columns, copyright | `useState`, `useEffect`, `setInterval` |
+| `&amp;` | & | "Design & Build" |
+| `&rsquo;` | ’ | "Let’s talk" |
+| `&middot;` | · | "Client project · Online store" |
+| `&ndash;` | – | "5–7 days" |
+| `&#8599;` | ↗ | arrow on buttons and links |
+| `&#8600;` | ↘ | arrow on two buttons |
+| `&#10035;` | ✳ | star in the moving strip |
+| `&#10003;` | ✓ | tick in the price lists |
 
-`aria-*` attributes and `role` help screen readers (tools for blind users)
-understand the page. They do not change how the page looks.
+**Comments** are notes for humans. The browser ignores them.
+
+```html
+<!-- TODO: change these numbers to real ones you can prove. -->
+```
+
+A comment cannot contain `--` inside it. (So do not write two hyphens in a
+comment.)
+
+**The `hidden` attribute** hides an element. The FAQ answers 2–6 have `hidden`
+in the HTML, so only answer 1 shows at the start. JavaScript removes or adds
+the attribute when you click a question.
+
+**The `aria-*` attributes and `role`** help screen readers (tools for blind
+users). They do not change how the page looks.
+
+- `aria-hidden="true"` on the big browser picture: it is decoration, skip it.
+- `aria-label="Main"` on the menu: a name for screen readers.
+- `aria-expanded="true|false"` on the menu button and FAQ buttons: says open or
+  closed.
+- `aria-controls="faq-panel-2"`: says which element this button opens.
+- `role="tablist"` / `role="tab"`: tells the filter buttons are tabs.
+
+**Why `data-reveal` instead of `class="reveal"`?** The CSS class `.reveal`
+starts invisible (`opacity: 0`) and waits for JavaScript to add `is-visible`.
+If JavaScript breaks, a normal `class="reveal"` would leave the whole page
+blank. Here the HTML only has `data-reveal`. `main.js` adds the `reveal`
+class, and only if it is running. Without JavaScript, the text stays visible.
 
 ---
 
-## 8. Styling: `src/styles.css`
+## 7. CSS from zero
 
-One file, about 2050 lines. It starts with **tokens** (named values):
+CSS is a list of **rules**. A rule has a **selector** (what to style) and
+**declarations** (what it looks like).
+
+```css
+.service h3 {
+  font-size: 1.6rem;
+  margin-bottom: 12px;
+}
+```
+
+- `.service h3` means: every `h3` inside an element with class `service`.
+- `font-size: 1.6rem;` is one declaration. `rem` is a size based on the text
+  size of the page.
+- Declarations go inside curly braces and end with a semicolon.
+- The file has 14 big parts. The comments `/* ==== Nav ==== */` and so on
+  mark each part. They follow the same order as `index.html`.
+
+**1. Variables (tokens).** At the top of `style.css`:
 
 ```css
 :root {
   --paper: #fafaf7;      /* page background */
   --ink: #0c0d0f;        /* main text */
-  --muted: #626772;      /* softer text */
-  --border: #e4e5df;
-  --blue: #2463eb;       /* accent color */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter Tight', system-ui, sans-serif;
-  --font-script: 'Caveat', cursive;
-  --radius: 22px;
+  --blue: #2463eb;       /* the one accent color */
+  --radius: 22px;        /* round corners */
+  --font-display: 'Fraunces', Georgia, serif;
 }
 ```
 
-Then every rule uses `var(--blue)` and so on. Change a token one time, and it
-changes everywhere.
+`--blue` is a name I gave to a value. Every rule writes `var(--blue)`.
+Change the value one time and every blue thing changes.
 
-Colors and fonts follow the reference site
-(https://www.websyncdigital.com.ng/): warm paper background, near-black ink,
-one blue accent, dark sections for Work, Pricing card and CTA, serif headings
-with an italic accent word, and small handwritten notes.
+**2. The box model.** Every element is a box: content, then `padding`
+(space inside), then `border`, then `margin` (space outside).
+`box-sizing: border-box` makes the padding and border count inside the width,
+so sizes are easy to predict.
 
-**Class names** use a simple pattern: `block__element--modifier`.
-
-- `nav` is the block (the whole top bar).
-- `nav__inner` is a part of it.
-- `nav--scrolled` is a changed version.
-
-**Order in the file:** tokens, base rules (`body`, headings, links, buttons),
-shared pieces (`.container`, `.btn`, `.eyebrow`, `.script`, `.pill`, `.tag-chip`),
-`.reveal`, then one section for each component: Nav, Hero, Marquee, Sections,
-Services, Work, Process, Pricing, About, FAQ, CTA, Footer.
-
-**Reveal animation** in CSS:
+**3. Flexbox.** `display: flex` puts children in a row or column and shares the
+space. Examples: `.nav__inner` (logo, links and button in one row),
+`.btn` (text and arrow), `.hero__stats` (the three numbers), `.footer__cols`.
 
 ```css
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s, transform 0.7s; }
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 78px;
+}
+```
+
+**4. Grid.** `display: grid` makes columns. Examples:
+
+- `.services` and `.work__grid`: `grid-template-columns: repeat(3, 1fr)` means
+  three equal columns.
+- `.hero__grid`: `1.04fr 0.96fr` means two columns, the first a little wider.
+- `.pricing`, `.steps`, `.about`, `.faq` also use grid.
+
+**5. Position.** The top bar is `position: fixed`, so it stays on top when the
+page scrolls. The cards in the hero picture are `position: absolute` inside
+`.hero__stage`, so they sit on top of each other when you change `top`,
+`right`, `bottom` or `left`.
+
+**6. Hover and transitions.** `:hover` applies when the finger or mouse is on
+an element. `transition` makes a change smooth instead of instant.
+
+```css
+.service {
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.service:hover {
+  transform: translateY(-6px);
+}
+```
+
+**7. The reveal animation.** `main.js` adds `reveal` to every `[data-reveal]`
+element. That class makes it invisible and 26px lower. When the element comes
+into view, `main.js` adds `is-visible`, and the transition slides it up.
+
+```css
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.75s, transform 0.75s; }
 .reveal.is-visible { opacity: 1; transform: none; }
 ```
 
-The element is invisible and a little low. When `useReveal` adds `is-visible`,
-the transition slides it into place. `transition-delay` set in JSX makes cards
-come in one after the other.
+The `style="transition-delay: 50ms"` on cards makes each card 50ms later than
+the one before. That is why they come in one by one.
 
-**Marquee** uses `@keyframes marquee` to move the text strip forever.
+**8. The preview color of each project (a custom property).**
+`--h` is a custom property, like the tokens at the top, but set on one
+element:
 
-**Responsive design** — the same page changes for small screens. Three
-breakpoints at the end of the file:
+```html
+<div class="project__preview" style="--h: 222">
+```
+
+```css
+background: linear-gradient(165deg, hsl(var(--h) 45% 24%), hsl(var(--h) 35% 11%));
+```
+
+`hsl` is hue, saturation, lightness. The hue is a number from 0 to 360 (0 red,
+120 green, 222 blue, 280 purple). Change `--h: 222` to another number and the
+fake browser preview changes color. That is all it does.
+
+**9. The moving strip (marquee).** The list of words is written two times in
+the HTML. The CSS moves the strip from 0 to -50% (one full copy) and repeats
+forever, so there is no jump.
+
+```css
+.marquee__track { animation: marquee 32s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+```
+
+Hovering (or holding) on the strip pauses it.
+
+**10. Why `.project[hidden] { display: none; }`?** The HTML `hidden` attribute
+normally hides an element. But `.project` also has `display: flex`, and my CSS
+beats the browser’s default. So the filter needs one extra rule that says: a
+project with `hidden` is not shown.
+
+**11. The phone menu.** In the HTML, `.nav__panel` is always there. The rule
+`.nav__panel { display: none; }` hides it. Inside the `max-width: 920px` media
+query, `.nav__panel.is-open { display: flex; ... }` shows it as a full-screen
+panel under the bar. `main.js` adds and removes the class `is-open`. The
+desktop links hide at the same width and the square menu button appears.
+
+**12. Media queries.** The page changes for small screens at the bottom of the
+CSS file:
 
 | Width | What changes |
 | --- | --- |
-| `max-width: 1080px` | Some grids become two columns |
-| `max-width: 920px` | Desktop nav links hide; the menu button and slide-down panel appear; grids stack |
-| `max-width: 640px` | Single column, smaller text and spacing, buttons full width |
+| `max-width: 1080px` | Services and projects: 2 columns. Steps: 2 columns |
+| `max-width: 920px` | Desktop links hide; menu button and panel appear; hero, pricing, about, FAQ, footer go to 1 column |
+| `max-width: 640px` | Cards and steps: 1 column; smaller text and spacing |
 
-`prefers-reduced-motion: reduce` turns off or shortens animations for users who
-ask for that in their phone settings.
+**13. Reduced motion.** `@media (prefers-reduced-motion: reduce)` turns off the
+moving strip, smooth scrolling, the reveal and the other transitions for people
+who turn animations off in their phone settings.
 
----
-
-## 9. How the code is compiled and run
-
-### Step 1: install the packages (one time)
-
-```
-npm install
-```
-
-It reads `package.json`, downloads React and Vite into `node_modules/`, and
-writes `package-lock.json`. You run it again only when a new package is added.
-The `node_modules` folder is not on GitHub. `.gitignore` lists it, so git
-skips it. Do not commit it.
-
-### Step 2: run the dev server
-
-```
-npm run dev
-```
-
-This runs `vite --host 127.0.0.1 --port 3000`. Vite:
-
-1. Reads `index.html`.
-2. Finds `src/main.jsx` and follows every `import`.
-3. Converts JSX into normal JavaScript in memory. **No files are written.**
-4. Serves the page at `http://127.0.0.1:3000` (same as `http://localhost:3000`).
-5. Watches your files. When you save one, it updates the page at once
-   (**hot reload**). You do not need to refresh or install again.
-
-Keep the terminal open while you work. To stop the server, press `Ctrl+C`.
-
-### Step 3: build for the live site
-
-```
-npm run build
-```
-
-This is the real compile step. Vite and Rollup (the bundler inside Vite):
-
-1. Convert all JSX and JavaScript into browser JavaScript.
-2. Read every CSS file and join it.
-3. Remove unused code and shorten names (**minify**).
-4. Join everything into a few files and write them to `dist/`.
-5. Add a short hash to each file name, like `index-BX8ospkL.js`. When the code
-   changes, the hash changes, so browsers get the new file instead of an old
-   saved copy.
-
-Example output:
-
-```
-dist/index.html                   1.23 kB
-dist/assets/index-CmM75DLe.css   28.66 kB
-dist/assets/index-BX8ospkL.js   246.94 kB
-✓ built in 1.49s
-```
-
-`dist/` is the complete static site: HTML, CSS and JavaScript only. It needs
-no Node.js on the server. You can upload it to any host. `.gitignore` keeps
-`dist/` out of GitHub because it is made again by `npm run build`.
-
-### Step 4 (optional): test the built site
-
-```
-npm run preview
-```
-
-Vite serves `dist/` at `http://127.0.0.1:3000`, so you can check the built
-version before you upload it.
-
-**Script names:** `dev`, `build`, `preview`. There is no `start` script. That
-is why `npm start` says "Missing script: start".
+**Try it:** change `--blue: #2463eb` to `--blue: #d9480f` (orange). Refresh.
+Everything blue is now orange. Change `--radius: 22px` to `--radius: 4px`.
+Refresh. Cards and buttons get sharp corners. Change both back.
 
 ---
 
-## 10. How I built it, step by step
+## 8. JavaScript from zero
 
-1. **Looked at the example site** (https://www.websyncdigital.com.ng/) and wrote
-   down its main ideas: warm paper background, dark ink, one blue accent,
-   serif headings with an italic accent word, dark Work grid, pricing cards,
-   FAQ list, reveal-on-scroll, moving strip.
-2. **Chose the tools:** Vite 7, React 19, plain CSS (no CSS framework), fonts
-   from Google Fonts. Plain CSS was chosen so a beginner can read every rule.
-3. **Made the starting files:** `package.json`, `vite.config.js`,
-   `index.html`, `src/main.jsx`, `src/App.jsx`. Next I checked that they run.
-4. **Put all content in one file:** `src/data/portfolio.js`, with sample
-   projects, services, steps, prices, FAQ and placeholder identity.
-5. **Built components one by one:** first Work, Services, Process and Pricing,
-   then Nav, Hero, About, Faq, Cta and Footer. `App.jsx` shows them in order:
-   Hero, Services, Work, Process, Pricing, About, Faq, Cta, with Nav above and
-   Footer below.
-6. **Wrote `src/styles.css`:** tokens first, then base rules, then one block
-   for each component, then the three mobile breakpoints.
-7. **Added the scroll reveal:** `useReveal` and `Reveal` in `src/hooks/`.
-8. **Tested:** ran `npm run build` (it passed, 41 modules), ran `npm run dev`,
-   opened the site on desktop and phone sizes, and fixed two bugs I saw: the
-   portrait block had a broken dark gradient, and the mobile menu needed a
-   check that links close it.
-9. **Saved it:** added `.gitignore`, made a zip (`my-portfolio.zip`) for
-   download, then pushed the files to GitHub in commits:
-   https://github.com/softthedev/my-portfolio
-10. **Fixed the phone problem:** the first config used host `0.0.0.0`. On an
-    Android phone, Vite crashed with `uv_interface_addresses ... error 13`
-    because Android blocks the network list call. I changed the host to
-    `127.0.0.1` in `package.json` and `vite.config.js` and pushed the fix.
+JavaScript makes the page react. The two files are loaded at the end of
+`index.html`:
 
-After that you cloned the repo on your phone, ran `git pull`, `npm run dev`,
-and opened `http://localhost:3000`.
+```html
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+```
+
+They are at the end because the script must find the HTML first. `data.js` is
+first because `main.js` uses `profile` from it. The scripts are ordinary
+scripts, not modules, so the folders work from `file://` too.
+
+**Comments:** `//` makes the rest of the line a note for humans. The browser
+ignores it. Every function in `main.js` has a comment above it.
+
+**Variables:** a name that holds a value. `const` means the value cannot be
+replaced later. `let` means it can change. (Video #2, #6.)
+
+```js
+const key = el.dataset.profile;   // cannot be replaced
+let html = '';                    // we add to it below
+```
+
+**Strings (text):** inside single or double quotes. `+` joins strings.
+(Video #14–16.)
+
+```js
+return 'https://wa.me/' + profile.whatsapp + '?text=' + encodeURIComponent(profile.whatsappText);
+```
+
+**Numbers and Math:** used for the clock refresh time (`30000`) and the year.
+(Video #3, #8.)
+
+**`if / else` and comparisons:** `===` means "is exactly equal to". `>` is
+"greater than". `!` means "not". (Video #10.)
+
+```js
+if (!wasOpen) { ... }       // if it was not open
+if (entry.isIntersecting) { ... }
+```
+
+**Functions:** a named block of code that runs when you call it. The values in
+the brackets are inputs; `return` sends a value back. (Video #22.)
+
+```js
+function waLink() {
+  return 'https://wa.me/' + ...;
+}
+```
+
+`waLink()` calls it. A function inside another function is called a helper
+(`setMenu`, `closeItem`, `showProjects`). The `function initMenu() { ... }`
+functions are not called until the last lines of the file. That keeps the
+order clear.
+
+**Arrays:** an ordered list in square brackets. (Video #25.)
+
+```js
+const tags = ['All'];
+tags.push(tag);          // add to the end
+tags.includes(tag)       // true or false
+```
+
+`forEach` runs the callback one time for each item. (Video #32. The callback
+here is written with `function (card) { ... }`; an arrow function
+`(card) => { ... }` is the same thing in a shorter form, video #37.)
+
+```js
+cards.forEach(function (card) {
+  const tag = card.dataset.tag;
+  if (!tags.includes(tag)) { tags.push(tag); }
+});
+```
+
+`filter` keeps the items that pass a test (video #34). The old React code used
+`filter` to keep the matching projects. This plain version does the same job in
+another way: it shows or hides the HTML cards with the `hidden` attribute.
+
+**Objects:** a box with named values in curly braces. (Video #38.)
+
+```js
+const profile = {
+  name: 'Your Name',
+  email: 'hello@example.com',
+  ...
+};
+```
+
+Two ways to read a value: `profile.name` (dot) or `profile[key]` (brackets,
+when the key is in a variable). `fillProfile` uses the bracket form:
+
+```js
+const key = el.dataset.profile;   // for example "name"
+el.textContent = profile[key];    // profile["name"] is profile.name
+```
+
+**Arrays of objects:** a list where each item is an object. (Video #48.)
+
+```js
+socials: [
+  { label: 'GitHub', href: 'https://github.com/' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/' },
+  { label: 'X', href: 'https://x.com/' },
+]
+```
+
+`profile.socials[0].label` is `'GitHub'`: the first item, its `label`.
+
+### The DOM (the page in JavaScript)
+
+The DOM is the page as a tree of objects. JavaScript changes the page by
+changing this tree, not the file on disk. (Video #63.)
+
+**Find elements:** (Video #64.)
+
+```js
+const toggle = document.querySelector('[data-nav-toggle]');   // the first match
+const cards = document.querySelectorAll('.project');          // all matches
+```
+
+- `document.querySelector('...')` finds the first element that matches and
+  returns it.
+- `document.querySelectorAll('...')` finds all of them and returns a list.
+- `'[data-wa]'` selects elements that have the `data-wa` attribute.
+- `'.project'` selects elements with class `project`.
+
+**Change an element:**
+
+```js
+el.textContent = profile[key];         // safe text (no HTML inside)
+box.innerHTML += html;                 // HTML from a string
+link.href = waLink();                  // the link target
+card.hidden = !show;                   // true hides, false shows
+item.classList.add('is-open');         // add a class (video #71)
+item.classList.remove('is-open');      // remove a class
+panel.classList.toggle('is-open', open);           // add or remove
+const isOpen = panel.classList.contains('is-open'); // true or false
+toggle.setAttribute('aria-expanded', open);        // set any attribute
+const key = el.dataset.profile;        // reads the data-profile attribute
+```
+
+`classList.toggle('nav--scrolled', window.scrollY > 12)` has a second
+argument. If it is true, the class is added. If it is false, the class is
+removed. `window.scrollY > 12` is true after the page scrolls down more than
+12 pixels.
+
+`textContent` treats everything as plain text. `innerHTML` reads the text as
+HTML: tags become real elements. Use `textContent` for names and text, and
+`innerHTML` only for HTML strings I build myself.
+
+**Create new elements:** (Video #66.)
+
+```js
+const button = document.createElement('button');
+button.type = 'button';
+button.className = 'filter';
+button.textContent = tag;
+filterBox.appendChild(button);
+```
+
+`createElement` makes the element in memory. It does not show until
+`appendChild` puts it in the page. The filter buttons in the Work section are
+made this way.
+
+**Events:** (Video #67.)
+
+```js
+toggle.addEventListener('click', function () {
+  ...
+});
+```
+
+This says: when this element is clicked, run this function. The same idea is
+used for the `scroll` event on `window`:
+
+```js
+window.addEventListener('scroll', onScroll, { passive: true });
+```
+
+`{ passive: true }` is a small promise that the function will not block the
+scroll. The browser can scroll at full speed.
+
+**The six behaviors, in short:**
+
+1. `fillProfile()` and `renderSocials()`: fill the name, initials, intro,
+   email and WhatsApp links from `data.js`, and add the social links. Edit
+   `data.js` one time and every place on the page changes.
+2. `initMenu()`: the button toggles `is-open` on the panel, the button and the
+   logo. The class turns the panel into a full-screen menu on phones.
+   `document.body.style.overflow = 'hidden'` stops the page behind the menu
+   from scrolling while it is open. Tapping a link in the panel closes the
+   menu.
+3. `initNavScroll()`: after 12 pixels of scrolling, the bar gets the class
+   `nav--scrolled` and a soft background appears.
+4. `initReveal()`: watches every `[data-reveal]` element with
+   `IntersectionObserver` (a browser tool not in the playlist). When one
+   enters the screen, it adds `is-visible` and stops watching it. If the phone
+   asks for less motion, everything is shown at once.
+5. `initFilters()`: reads `data-tag` from each project card, builds the filter
+   buttons (one per tag, plus "All"), and on a click sets the active button and
+   hides the cards that do not match.
+6. `initFaq()`: on a click it closes every item, then opens the clicked one
+   (unless it was already open). `hidden` hides the answer. `aria-expanded`
+   says open or closed.
+7. `showYear()` and `initTime()`: `new Date()` is the date and time now.
+   `getFullYear()` is the year. `Intl.DateTimeFormat` with `timeZone` gives the
+   time in my city. `setInterval(showTime, 30000)` runs the time again every
+   30 seconds.
+
+**When JavaScript breaks:** one wrong character can stop the whole file. The
+HTML still shows (because of the `data-reveal` trick above), but the buttons do
+not work. How to find it:
+
+- On a computer: open the page, right-click, choose Inspect, open the Console
+  tab. The red line shows the file and line number.
+- On a phone without a console: in Acode, look at the red marks first. Then
+  put `//` in front of the function calls at the end of `main.js` (from
+  `fillProfile();` down to `initTime();`), refresh, and add them back one per
+  refresh. The call that breaks the page is near the error.
 
 ---
 
-## 11. How to change your content
+## 9. CHECK list (do this after you open the page)
 
-1. Open `src/data/portfolio.js` in Acode (or on GitHub).
-2. Change the values: your name, initials, role, email, WhatsApp number
-   (country code + number, no `+`), social links, projects, prices, FAQ.
-3. Save the file.
-4. If `npm run dev` is running, look at the browser. The page changes at once.
-5. To save the change on GitHub too (on the phone, inside `my-portfolio`):
-
-```
-git add .
-git commit -m "Update my real details"
-git push
-```
-
-If you edit on the GitHub website instead, run `git pull` on the phone to get
-the change into your local folder.
-
-Small style changes (colors, spacing, fonts) are in the tokens at the top of
-`src/styles.css`.
+1. The page opens with the warm white background, the serif headings and the
+   blue accent. No plain unstyled text. (If it is plain text, the CSS file was
+   not found: keep `css/` next to `index.html`.)
+2. Top bar: `YN` mark and `Your Name`. At the top there is no bar background.
+   After a little scroll, the bar gets a soft background and a line under it.
+3. First screen: the pill "Open for projects · Web Developer & Designer", the
+   big title with blue italic words, two buttons, three numbers, the tilted
+   browser picture, the blue "Let's talk" card, and the moving strip at the
+   bottom. Hold on the strip: it pauses. Let go: it moves again.
+4. On a phone width: the desktop links are gone and the square menu button is
+   there. Tap it: the button becomes an X and the panel slides down. Tap
+   "Pricing": the menu closes and the page jumps to Pricing. Open it again;
+   the page behind the menu does not scroll.
+5. Services: 6 cards. Each one fades up when you scroll to it. Hover a card:
+   it lifts, and the arrow turns blue.
+6. Work (dark section): five filter buttons: All, E-commerce, Business,
+   Software, Portfolio. All shows 6 cards. Business shows 2 (Peak Fitness and
+   North Café). Software shows 2. E-commerce shows 1. Portfolio shows 1.
+   All brings back 6.
+7. Each project card has a colored browser preview (Bloom Store is blue,
+   Peak Fitness orange, Kora Dashboard green, North Café yellow, Nova Agency
+   purple, Learnly blue-green), one chip with the tag and "Visit live site".
+   For now that last link opens example.com in a new tab.
+8. Process: 4 numbered steps. Pricing: 3 cards, the middle one dark and a
+   little higher on wide screens. Every plan button opens WhatsApp with the
+   message from `data.js`.
+9. About: the dark portrait block with `YN` and the "Open for projects" badge,
+   the "Nice to meet you!" note, 10 skill chips, and three social links
+   (GitHub, LinkedIn, X) that open in a new tab.
+10. FAQ: the first answer is open. Tap question 2: question 1 closes and 2
+    opens. Tap 2 again: it closes and all answers are closed. Only one answer
+    is open at a time. The plus icon turns into an X on the open question.
+11. Contact (dark block): "Start a conversation" opens WhatsApp. "Send me an
+    email" opens your mail app with `hello@example.com`.
+12. Footer: your email, "WhatsApp me", the time ("It is 22:05 in Lagos,
+    Nigeria"), the year, the three social links with arrows, and "Back to top"
+    which jumps to the top.
+13. Phone width: cards and steps sit in one column. Nothing sticks out to the
+    side. There is no sideways scrolling.
 
 ---
 
-## 12. Commands you will use
+## 10. Explain it back (answer in your own words)
+
+1. Which file holds your email and WhatsApp number? Why do all the WhatsApp
+   buttons change when you edit that one file?
+2. What is `data-tag="Business"` in a project card for, and how does the filter
+   use it? What happens when you add a card with a new tag?
+3. What does `main.js` add to each `[data-reveal]` element, and why is the text
+   still visible when JavaScript is broken?
+4. In `classList.toggle('nav--scrolled', window.scrollY > 12)`, what does the
+   second argument do?
+5. How does the FAQ open one answer and close the others? Which attribute hides
+   an answer?
+6. Why do we need `.project[hidden] { display: none; }` when HTML has a
+   `hidden` attribute?
+7. What is the difference between `textContent` and `innerHTML`? Which one
+   does `fillProfile` use, and why?
+
+---
+
+## 11. TODO list for me (I do these myself, once I understand the code)
+
+The placeholders are still in the files on purpose. I will change them myself.
+
+- [ ] `js/data.js`: name, initials, role, location, timeZone, email, whatsapp
+      (country code + number, no plus sign, no spaces), whatsappText, intro,
+      availability and the three social links.
+- [ ] `index.html` head: the `<title>`, the description and the letter `Y` in
+      the favicon.
+- [ ] First screen: the big title in my own words. The three numbers: use real
+      ones, or delete the ones I cannot prove.
+- [ ] Services: keep only what I can really do. Delete or change the others.
+- [ ] Work: replace the 6 sample projects with real work. Change `data-tag`,
+      the hue number, the title, kicker, description, domain, the tag chip and
+      the "Visit live site" link (`https://example.com/` now). Until I have
+      real projects, show fewer, not fake ones.
+- [ ] Pricing: real prices, or remove the section.
+- [ ] FAQ: real answers.
+- [ ] Skill chips in About: only real skills.
+- [ ] Publish on GitHub Pages (section 13) and put the live link on my GitHub
+      profile and LinkedIn.
+
+---
+
+## 12. Your turn (small tasks, in order)
+
+1. In `css/style.css`, change `--blue: #2463eb` to another color. Refresh. How
+   many places changed from one edit?
+2. In `js/data.js`, change `whatsappText` to
+   `Hi, I need a website for my shop.` Refresh and tap any WhatsApp button.
+   The message in WhatsApp is new, in all 9 buttons.
+3. In `index.html`, copy one `<article class="project">` block (from the
+   opening tag to its closing `</article>`). Change `data-tag="Landing Page"`
+   (a new tag), the title, the text, the hue number (`--h: 120`) and the
+   number `01`. Refresh: a new filter button "Landing Page" appears by itself.
+   Then delete the copy.
+4. In `js/main.js`, change `window.scrollY > 12` to `> 120`. Refresh and
+   scroll: the bar background appears later. Change it back.
+5. In `js/main.js`, change `threshold: 0.12` to `0.5`. Refresh and scroll
+   slowly: cards fade in only when half of the card is on screen. Change it
+   back.
+6. In `js/main.js`, change `'en-GB'` to `'en-US'` in `showTime`. Refresh: the
+   time changes from 24-hour to AM/PM. Remove the `'en-US'` line and refresh
+   again.
+7. In `js/data.js`, change `timeZone` to `'Europe/London'` and refresh: the
+   footer time changes to London time. Change it back to `'Africa/Lagos'`.
+
+---
+
+## 13. Commands you will use
+
+There are no npm commands now. Only git, to save and share.
 
 | Command | What it does |
 | --- | --- |
-| `npm install` | Download the packages. Run once after cloning or when packages change. |
-| `npm run dev` | Start the local site at `http://127.0.0.1:3000`. |
-| `npm run build` | Make the `dist/` folder for a live site. |
-| `npm run preview` | Serve the built `dist/` folder to test it. |
-| `git status` | Show changed files. |
-| `git add .` | Choose all changes for the next commit. |
-| `git commit -m "message"` | Save a snapshot with a short message. |
-| `git push` | Send commits to GitHub. |
-| `git pull` | Get new commits from GitHub. |
+| `git status` | Show changed files |
+| `git add .` | Choose all changes for the next commit |
+| `git commit -m "message"` | Save a snapshot with a short message |
+| `git push` | Send commits to GitHub |
+| `git pull` | Get new commits from GitHub |
+
+**Make the site live with GitHub Pages (one time):**
+
+1. Push this repo to GitHub (`softthedev/my-portfolio`).
+2. Open https://github.com/softthedev/my-portfolio/settings/pages
+3. Under "Build and deployment": Source = **Deploy from a branch**.
+4. Branch = **main**, folder = **/ (root)**. Press **Save**.
+5. Wait 1–2 minutes. The page shows "Your site is live at
+   https://softthedev.github.io/my-portfolio/". Open it.
+
+After that, every `git push` to `main` updates the live site in about a minute.
 
 ---
 
-## 13. Problems and fixes
+## 14. Problems and fixes
 
-| Message or problem | Cause and fix |
+| Problem | Cause and fix |
 | --- | --- |
-| `Missing script: "build"` or `"start"` | You are in the wrong folder. The prompt shows `~`, not `~/my-portfolio`. Run `cd` to the folder that holds `package.json`. The scripts are `dev`, `build`, `preview`; there is no `start`. |
-| `uv_interface_addresses returned Unknown system error 13` | Android blocks Vite's network list call when the host is `0.0.0.0`. Already fixed: host is `127.0.0.1`. |
-| Raw code or an empty page in the browser | You opened `index.html` from the file list. Open `http://localhost:3000` after `npm run dev` instead. |
-| `Port 3000 is already in use` | An old dev server is still running. Press `Ctrl+C` in the other terminal, or run `npm run dev -- --port 3001`. |
-| `git pull` stops on `package-lock.json` | Run `git checkout -- package-lock.json`, then `git pull` again. |
-| `git: not found` | Git is not in your terminal. Download the ZIP from GitHub instead. |
-| Site is slow or the page is blank after a change | Look at the terminal. The error message shows the file and line. Fix it and save again. |
+| The page has no colors or layout, just plain text | `css/style.css` was not found. Keep `css/` next to `index.html`. Check the link: `href="css/style.css"`. |
+| The menu button does nothing, no filter buttons | `js/data.js` or `js/main.js` was not found, or a script has an error. Keep `js/` next to `index.html`. Look for red marks in Acode. |
+| Text shows, but buttons, filters and clock do nothing | An error in `main.js` stopped the file. Find the error (Console on a computer; on a phone comment out the calls at the end of `main.js` and add them back one by one). |
+| A filtered project never comes back on "All" | The CSS rule `.project[hidden] { display: none; }` was removed. Put it back. |
+| WhatsApp opens with no message, or the wrong number | `whatsapp` must be only digits: country code and number, no `+`, no spaces. Check `whatsappText` too. |
+| Footer time shows `--:--` and the year never changes | `main.js` did not run. Check the script tags at the end of `<body>` and the errors. |
+| The menu stays open after tapping a link | The code that closes the menu on link taps was removed in `initMenu`. |
+| Fonts look plain (Times / system font) | No internet for Google Fonts. Connect and refresh. |
+| `git pull` stops: local changes would be overwritten | You edited files on the phone. `git add .`, `git commit -m "My changes"`, then `git pull`. Or check `git status` first. |
+| Old React files (`src/`, `package.json`) are still in my folder | They were removed from the repo on GitHub. After `git pull` they are gone. A `node_modules` folder may stay on the phone; delete it, it is not needed: `rm -rf node_modules`. |
+| GitHub Pages link shows 404 right after saving | Wait 1–2 minutes and refresh. Check Settings → Pages shows "Your site is live at ...". |
 
 ---
 
-## 14. What to learn next
+## 15. What comes next
 
-In this order:
-
-1. **HTML** — tags, attributes, links, images.
-2. **CSS** — selectors, the box model, flexbox, grid, media queries. Read
-   `src/styles.css` and change small values to see what happens.
-3. **JavaScript** — variables (`const`, `let`), functions, arrays, objects,
-   conditions, `.map`, `.filter`. Most of the React code here uses only these.
-4. **React** — components, props, state, `useEffect`, lists.
-
-When you know these, read `Services.jsx` first (the simplest section), then
-`Work.jsx` (state and filters), then `Nav.jsx` (state, effects and the menu).
+1. Do the TODO list and the "Your turn" tasks.
+2. Answer the 7 explain-back questions and send them to me.
+3. Continue the Bro Code JavaScript playlist (to video #80).
+4. Build the weather app: start with `guides/01-weather-app.md`. That guide is
+   written for React. You can do it after the JavaScript basics; ask me to
+   rewrite it in plain JavaScript first if you want.
+5. Later, when you learn React: the old version is on the branch
+   `react-version`. Compare `src/components/Hero.jsx` with the hero in
+   `index.html`.
+6. Then Job Trace (MERN), from `ROADMAP.md`.

@@ -1,20 +1,1087 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Your Name — Portfolio</title>
-    <meta name="description" content="Portfolio of Your Name, a web developer and designer building websites and digital products." />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0d0f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23fafaf7' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300..800&family=Caveat:wght@400..700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+ <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta
+   name="description"
+   content="Portfolio of Your Name, a web developer and designer building websites and digital products."
+  />
+  <!-- TODO: change the letter Y in this icon to your own initial. -->
+  <link
+   rel="icon"
+   href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c0d0f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23fafaf7' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+   href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@300..800&family=Caveat:wght@400..700&display=swap"
+   rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+ </head>
+ <body>
+  <!-- ==========================================================
+    MY PORTFOLIO - plain HTML, CSS and JavaScript.
+    - Your name, email, WhatsApp number and social links are
+     in js/data.js.
+    - The text of the cards is in this file, section by section.
+    - js/main.js fills in the links and runs the menu, the
+     project filters and the questions.
+    Lines marked TODO are the first things to change.
+    Keep the folders css/ and js/ next to this file.
+    ========================================================== -->
+
+  <!-- ===== TOP BAR ===== -->
+  <!-- data-nav is a hook for main.js. The classes are for CSS. -->
+  <header class="nav" data-nav>
+   <div class="container nav__inner">
+    <a href="#top" class="nav__brand">
+     <span class="nav__mark" data-profile="initials">YN</span>
+     <span class="nav__name" data-profile="name">Your Name</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Main">
+     <a href="#work">Work</a>
+     <a href="#services">Services</a>
+     <a href="#process">Process</a>
+     <a href="#pricing">Pricing</a>
+     <a href="#about">About</a>
+     <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+     <!-- data-wa: main.js puts the WhatsApp link here from data.js. -->
+     <a
+      href="https://wa.me/2348000000000"
+      target="_blank"
+      rel="noreferrer"
+      class="btn btn--dark btn--sm"
+      data-wa
+      >Let&rsquo;s talk <span aria-hidden="true">&#8599;</span></a
+     >
+     <button
+      type="button"
+      class="nav__toggle"
+      data-nav-toggle
+      aria-label="Open menu"
+      aria-expanded="false"
+     >
+      <span></span>
+      <span></span>
+     </button>
+    </div>
+   </div>
+
+   <!-- Shown on phones when main.js adds the class is-open. -->
+   <div class="nav__panel" data-nav-panel role="dialog" aria-label="Menu">
+    <a href="#work">Work <span aria-hidden="true">&#8599;</span></a>
+    <a href="#services">Services <span aria-hidden="true">&#8599;</span></a>
+    <a href="#process">Process <span aria-hidden="true">&#8599;</span></a>
+    <a href="#pricing">Pricing <span aria-hidden="true">&#8599;</span></a>
+    <a href="#about">About <span aria-hidden="true">&#8599;</span></a>
+    <a href="#faq">FAQ <span aria-hidden="true">&#8599;</span></a>
+    <a
+     href="https://wa.me/2348000000000"
+     target="_blank"
+     rel="noreferrer"
+     class="btn btn--dark"
+     data-wa
+     >Start a conversation</a
+    >
+   </div>
+  </header>
+
+  <main>
+   <!-- ===== HERO (first screen) ===== -->
+   <section class="hero" id="top">
+    <div class="container hero__grid">
+     <div class="hero__copy">
+      <p class="pill">
+       <span class="pill__dot"></span>
+       <span
+        ><span data-profile="availability">Open for projects</span> &middot;
+        <span data-profile="role">Web Developer &amp; Designer</span></span
+       >
+      </p>
+
+      <h1 class="hero__title">
+       I build websites that turn interest into <em>real results.</em>
+      </h1>
+
+      <p class="hero__lead" data-profile="intro">
+       I design and build websites, online stores and web apps that are fast, clear and easy
+       to use.
+      </p>
+
+      <div class="hero__ctas">
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--dark"
+        data-wa
+        >Start a conversation <span aria-hidden="true">&#8599;</span></a
+       >
+       <a href="#work" class="btn btn--ghost">Explore my work</a>
+      </div>
+
+      <!-- TODO: change these numbers to real ones you can prove. -->
+      <dl class="hero__stats">
+       <div>
+        <dt>30+</dt>
+        <dd>projects delivered</dd>
+       </div>
+       <div>
+        <dt>4</dt>
+        <dd>years of experience</dd>
+       </div>
+       <div>
+        <dt>100%</dt>
+        <dd>client satisfaction</dd>
+       </div>
+      </dl>
+     </div>
+
+     <!-- Decorative browser picture. aria-hidden keeps it away from screen readers. -->
+     <div class="hero__stage" aria-hidden="true">
+      <div class="hero__card hero__card--back">
+       <span class="tag-chip">MOBILE-FIRST DESIGN</span>
+       <p>Every screen. Built for your visitors.</p>
+      </div>
+
+      <div class="hero__browser">
+       <div class="browser__bar">
+        <span></span>
+        <span></span>
+        <span></span>
+        <div class="browser__url">yourbusiness.com</div>
+       </div>
+       <div class="browser__body">
+        <div class="browser__site">
+         <div class="browser__nav">
+          <strong>your business</strong>
+          <span>Home &middot; About &middot; Contact</span>
+         </div>
+         <div class="browser__hero">
+          <h3>Good things <em>start here.</em></h3>
+          <p>One page. One clear purpose.</p>
+          <span class="browser__btn">Get in touch</span>
+         </div>
+        </div>
+       </div>
+      </div>
+
+      <div class="hero__card hero__card--front">
+       <span class="script">Let&rsquo;s talk</span>
+       <span class="hero__arrow">&#8600;</span>
+      </div>
+
+      <div class="hero__badge">
+       <span>SEARCH FOUNDATIONS</span>
+       <strong>Ready to be found</strong>
+      </div>
+     </div>
+    </div>
+
+    <!-- Moving strip. The list is written two times so the loop has no jump. -->
+    <div class="marquee" aria-hidden="true">
+     <div class="marquee__track">
+      <span class="marquee__item">Websites <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item">Web Apps <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item"
+       >Online Stores <span class="marquee__star">&#10035;</span></span
+      >
+      <span class="marquee__item"
+       >Landing Pages <span class="marquee__star">&#10035;</span></span
+      >
+      <span class="marquee__item">UI Design <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item"
+       >Website Care <span class="marquee__star">&#10035;</span></span
+      >
+      <span class="marquee__item">Websites <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item">Web Apps <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item"
+       >Online Stores <span class="marquee__star">&#10035;</span></span
+      >
+      <span class="marquee__item"
+       >Landing Pages <span class="marquee__star">&#10035;</span></span
+      >
+      <span class="marquee__item">UI Design <span class="marquee__star">&#10035;</span></span>
+      <span class="marquee__item"
+       >Website Care <span class="marquee__star">&#10035;</span></span
+      >
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== SERVICES ===== -->
+   <!-- data-reveal: main.js adds the fade-in class when you scroll. -->
+   <section class="section" id="services">
+    <div class="container">
+     <div class="section__head section__head--split" data-reveal>
+      <div>
+       <p class="eyebrow">WHAT I DO</p>
+       <h2 class="section__title">Everything starts with <em>what you need.</em></h2>
+      </div>
+      <p class="section__lead">
+       Choose the service that fits your next step. We agree the scope, features and cost
+       together before any work begins.
+      </p>
+     </div>
+
+     <!-- TODO: keep the services you really offer. Delete the others. -->
+     <div class="services">
+      <article class="service" data-reveal>
+       <div class="service__top">
+        <span class="service__no">01</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Landing Page</h3>
+       <p>
+        One focused page for your next campaign, product or launch, built to turn visitors
+        into enquiries.
+       </p>
+       <ul>
+        <li>Responsive page design</li>
+        <li>Clear enquiry journey</li>
+        <li>Contact or lead capture</li>
+        <li>Search engine basics</li>
+       </ul>
+      </article>
+
+      <article class="service" data-reveal style="transition-delay: 50ms">
+       <div class="service__top">
+        <span class="service__no">02</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Business Website</h3>
+       <p>
+        A complete website that shows what you do and helps customers trust you and reach
+        out.
+       </p>
+       <ul>
+        <li>Multi-page structure</li>
+        <li>Service or product pages</li>
+        <li>Enquiry forms</li>
+        <li>Analytics setup</li>
+       </ul>
+      </article>
+
+      <article class="service" data-reveal style="transition-delay: 100ms">
+       <div class="service__top">
+        <span class="service__no">03</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Online Store</h3>
+       <p>A store that makes it easy to browse products, pay online and get orders managed.</p>
+       <ul>
+        <li>Product catalogue</li>
+        <li>Cart and checkout</li>
+        <li>Payment integration</li>
+        <li>Order notifications</li>
+       </ul>
+      </article>
+
+      <article class="service" data-reveal style="transition-delay: 150ms">
+       <div class="service__top">
+        <span class="service__no">04</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Web Application</h3>
+       <p>
+        Custom tools and dashboards that replace manual work and bring your team into one
+        place.
+       </p>
+       <ul>
+        <li>User accounts</li>
+        <li>Dashboards and reports</li>
+        <li>Custom workflows</li>
+        <li>Third-party integrations</li>
+       </ul>
+      </article>
+
+      <article class="service" data-reveal style="transition-delay: 200ms">
+       <div class="service__top">
+        <span class="service__no">05</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Website Redesign</h3>
+       <p>
+        A fresh, faster and clearer version of your current site, without losing what already
+        works.
+       </p>
+       <ul>
+        <li>Content review</li>
+        <li>Modern design</li>
+        <li>Speed improvements</li>
+        <li>Clean migration</li>
+       </ul>
+      </article>
+
+      <article class="service" data-reveal style="transition-delay: 250ms">
+       <div class="service__top">
+        <span class="service__no">06</span>
+        <span class="service__arrow" aria-hidden="true">&#8599;</span>
+       </div>
+       <h3>Website Care</h3>
+       <p>
+        Updates, fixes and small changes handled for you, so your site stays current and
+        safe.
+       </p>
+       <ul>
+        <li>Regular backups</li>
+        <li>Content updates</li>
+        <li>Security checks</li>
+        <li>WhatsApp support</li>
+       </ul>
+      </article>
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== WORK (projects) ===== -->
+   <section class="section section--dark work" id="work">
+    <div class="container">
+     <div class="section__head section__head--split" data-reveal>
+      <div>
+       <p class="eyebrow eyebrow--light">SELECTED WORK</p>
+       <h2 class="section__title">Real websites. <em>Real projects.</em></h2>
+      </div>
+      <p class="section__lead section__lead--light">
+       A few examples of the work I have done for businesses, brands and teams. Each one is
+       built around a clear goal: help visitors understand, trust and take the next step.
+      </p>
+     </div>
+
+     <!-- Filter buttons are added here by js/main.js from the data-tag of each project. -->
+     <div
+      class="work__filters"
+      role="tablist"
+      aria-label="Filter projects"
+      data-filters
+      data-reveal
+     ></div>
+
+     <!-- TODO: these are sample projects. Replace them with your real work.
+       To add a project, copy one article block below and change:
+       data-tag (the filter), the hue number in the preview style (0 to 360, sets the color),
+       the texts, the links, and the number. -->
+     <div class="work__grid">
+      <article class="project" data-tag="E-commerce" data-reveal>
+       <div class="project__preview" style="--h: 222">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>bloomstore.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">B</span>
+          <strong>Bloom Store</strong>
+          <small>Online store</small>
+         </div>
+        </div>
+        <span class="project__no">01</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Client project &middot; Online store</p>
+        <h3 class="project__title">Bloom Store</h3>
+        <p class="project__desc">
+         A modern store for a fashion brand with collections, cart and online payment.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">E-commerce</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+
+      <article class="project" data-tag="Business" data-reveal style="transition-delay: 60ms">
+       <div class="project__preview" style="--h: 18">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>peakfitness.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">P</span>
+          <strong>Peak Fitness</strong>
+          <small>Business website</small>
+         </div>
+        </div>
+        <span class="project__no">02</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Client project &middot; Business website</p>
+        <h3 class="project__title">Peak Fitness</h3>
+        <p class="project__desc">
+         A class booking and membership website for a local fitness studio.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">Business</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+
+      <article class="project" data-tag="Software" data-reveal style="transition-delay: 120ms">
+       <div class="project__preview" style="--h: 160">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>app.kora.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">K</span>
+          <strong>Kora Dashboard</strong>
+          <small>Team management</small>
+         </div>
+        </div>
+        <span class="project__no">03</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Web app &middot; Team management</p>
+        <h3 class="project__title">Kora Dashboard</h3>
+        <p class="project__desc">
+         A dashboard that tracks clients, payments and project progress in one place.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">Software</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+
+      <article class="project" data-tag="Business" data-reveal style="transition-delay: 180ms">
+       <div class="project__preview" style="--h: 42">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>northcafe.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">N</span>
+          <strong>North Café</strong>
+          <small>Hospitality</small>
+         </div>
+        </div>
+        <span class="project__no">04</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Client project &middot; Hospitality</p>
+        <h3 class="project__title">North Café</h3>
+        <p class="project__desc">
+         A menu and reservation website that leads visitors straight to WhatsApp.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">Business</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+
+      <article class="project" data-tag="Portfolio" data-reveal style="transition-delay: 240ms">
+       <div class="project__preview" style="--h: 280">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>novaagency.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">N</span>
+          <strong>Nova Agency</strong>
+          <small>Portfolio</small>
+         </div>
+        </div>
+        <span class="project__no">05</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Client project &middot; Portfolio</p>
+        <h3 class="project__title">Nova Agency</h3>
+        <p class="project__desc">
+         A bold portfolio for a creative agency with project case studies.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">Portfolio</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+
+      <article class="project" data-tag="Software" data-reveal style="transition-delay: 300ms">
+       <div class="project__preview" style="--h: 200">
+        <div class="project__browser">
+         <div class="project__bar">
+          <span></span>
+          <span></span>
+          <span></span>
+          <em>learnly.example.com</em>
+         </div>
+         <div class="project__screen">
+          <span class="project__mark">L</span>
+          <strong>Learnly</strong>
+          <small>Education</small>
+         </div>
+        </div>
+        <span class="project__no">06</span>
+       </div>
+       <div class="project__meta">
+        <p class="project__kicker">Web app &middot; Education</p>
+        <h3 class="project__title">Learnly</h3>
+        <p class="project__desc">
+         A small learning platform with lessons, progress tracking and quizzes.
+        </p>
+        <div class="project__foot">
+         <span class="tag-chip tag-chip--dark">Software</span>
+         <a
+          href="https://example.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="project__link"
+          >Visit live site <span aria-hidden="true">&#8599;</span></a
+         >
+        </div>
+       </div>
+      </article>
+     </div>
+
+     <div class="work__note" data-reveal>
+      <p>
+       <span class="script script--light">Your project</span> could be next on this list.
+      </p>
+      <a href="#contact" class="btn btn--light"
+       >Start a conversation <span aria-hidden="true">&#8600;</span></a
+      >
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== PROCESS ===== -->
+   <section class="section section--tint" id="process">
+    <div class="container">
+     <div class="section__head" data-reveal>
+      <p class="eyebrow">HOW IT WORKS</p>
+      <h2 class="section__title">Four clear steps. <em>One shared direction.</em></h2>
+      <p class="section__lead">
+       You know the scope, the cost and what comes next before the build starts.
+      </p>
+     </div>
+
+     <ol class="steps">
+      <li class="step" data-reveal>
+       <span class="step__no">01</span>
+       <div class="step__body">
+        <h3>Discovery</h3>
+        <p class="step__sub">Tell me what you need</p>
+        <p>
+         We talk about your goals, your audience and what the website must do for you.
+        </p>
+        <p class="step__out"><strong>You get:</strong> A shared understanding of your project.</p>
+       </div>
+      </li>
+
+      <li class="step" data-reveal style="transition-delay: 70ms">
+       <span class="step__no">02</span>
+       <div class="step__body">
+        <h3>Plan</h3>
+        <p class="step__sub">Agree the scope</p>
+        <p>
+         I confirm the pages, features, timeline and cost in writing before any work starts.
+        </p>
+        <p class="step__out"><strong>You get:</strong> A clear proposal you can review.</p>
+       </div>
+      </li>
+
+      <li class="step" data-reveal style="transition-delay: 140ms">
+       <span class="step__no">03</span>
+       <div class="step__body">
+        <h3>Design &amp; Build</h3>
+        <p class="step__sub">Preview and refine</p>
+        <p>
+         I build the website and share a live preview so you can give feedback as it takes
+         shape.
+        </p>
+        <p class="step__out"><strong>You get:</strong> A preview of the real website.</p>
+       </div>
+      </li>
+
+      <li class="step" data-reveal style="transition-delay: 210ms">
+       <span class="step__no">04</span>
+       <div class="step__body">
+        <h3>Launch &amp; Support</h3>
+        <p class="step__sub">Go live with help</p>
+        <p>
+         I publish the site, connect your domain and stay available for fixes and updates.
+        </p>
+        <p class="step__out">
+         <strong>You get:</strong> A live website and clear support terms.
+        </p>
+       </div>
+      </li>
+     </ol>
+    </div>
+   </section>
+
+   <!-- ===== PRICING ===== -->
+   <section class="section" id="pricing">
+    <div class="container">
+     <div class="section__head" data-reveal>
+      <p class="eyebrow">PRICING</p>
+      <h2 class="section__title">A clear starting point. <em>A plan for your project.</em></h2>
+      <p class="section__lead">
+       Pick a package below, or ask for a custom quote if your project needs something
+       different.
+      </p>
+     </div>
+
+     <!-- TODO: sample prices. Change them to your real prices. -->
+     <div class="pricing">
+      <article class="plan" data-reveal>
+       <p class="plan__label">STARTER &middot; ONE PAGE</p>
+       <h3 class="plan__title">A strong first impression.</h3>
+       <p class="plan__desc">
+        Perfect for a launch, a campaign or a business that needs one focused page.
+       </p>
+
+       <div class="plan__price">
+        <strong>₦150,000</strong>
+        <span>one-time &middot; from</span>
+       </div>
+
+       <ul class="plan__features">
+        <li><span aria-hidden="true">&#10003;</span> One responsive landing page</li>
+        <li><span aria-hidden="true">&#10003;</span> Contact or WhatsApp button</li>
+        <li><span aria-hidden="true">&#10003;</span> Basic search engine setup</li>
+        <li><span aria-hidden="true">&#10003;</span> Mobile-first design</li>
+        <li><span aria-hidden="true">&#10003;</span> Launch in 5&ndash;7 days</li>
+       </ul>
+
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--dark"
+        data-wa
+        >Start with a landing page <span aria-hidden="true">&#8599;</span></a
+       >
+      </article>
+
+      <article
+       class="plan plan--dark plan--featured"
+       data-reveal
+       style="transition-delay: 70ms"
+      >
+       <p class="plan__label">GROWTH &middot; BUSINESS SITE</p>
+       <h3 class="plan__title">Your complete online home.</h3>
+       <p class="plan__desc">
+        A full website with the pages your customers expect, built to bring in enquiries.
+       </p>
+
+       <div class="plan__price">
+        <strong>₦400,000</strong>
+        <span>one-time &middot; from</span>
+       </div>
+
+       <ul class="plan__features">
+        <li><span aria-hidden="true">&#10003;</span> Up to 8 designed pages</li>
+        <li><span aria-hidden="true">&#10003;</span> Admin or easy content updates</li>
+        <li><span aria-hidden="true">&#10003;</span> Enquiry forms and integrations</li>
+        <li><span aria-hidden="true">&#10003;</span> Analytics and SEO basics</li>
+        <li><span aria-hidden="true">&#10003;</span> 30 days of launch support</li>
+       </ul>
+
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--light btn--blue"
+        data-wa
+        >Build your business site <span aria-hidden="true">&#8599;</span></a
+       >
+      </article>
+
+      <article class="plan" data-reveal style="transition-delay: 140ms">
+       <p class="plan__label">CARE &middot; MONTHLY PLAN</p>
+       <h3 class="plan__title">Keep your site in good shape.</h3>
+       <p class="plan__desc">
+        For existing websites that need regular updates, small changes and a quick helper.
+       </p>
+
+       <div class="plan__price">
+        <strong>₦25,000</strong>
+        <span>per month</span>
+       </div>
+
+       <ul class="plan__features">
+        <li><span aria-hidden="true">&#10003;</span> Hosting and maintenance checks</li>
+        <li><span aria-hidden="true">&#10003;</span> Monthly backups and updates</li>
+        <li><span aria-hidden="true">&#10003;</span> Small text and image changes</li>
+        <li><span aria-hidden="true">&#10003;</span> WhatsApp technical support</li>
+        <li><span aria-hidden="true">&#10003;</span> Cancel with 30 days notice</li>
+       </ul>
+
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--dark"
+        data-wa
+        >Ask about website care <span aria-hidden="true">&#8599;</span></a
+       >
+      </article>
+     </div>
+
+     <p class="pricing__note" data-reveal>
+      Prices are a starting point and include a written quote before work begins. Hosting,
+      domain names and third-party tools are billed separately at their actual cost.
+     </p>
+    </div>
+   </section>
+
+   <!-- ===== ABOUT ===== -->
+   <section class="section section--tint" id="about">
+    <div class="container about">
+     <div class="about__visual" data-reveal>
+      <div class="about__portrait">
+       <span class="about__initials" data-profile="initials">YN</span>
+       <span class="about__badge"><strong>Open</strong> for projects</span>
+      </div>
+      <div class="about__card">
+       <span class="script">Nice to meet you!</span>
+       <p>
+        Based in <span data-profile="location">Lagos, Nigeria</span>, working with clients
+        everywhere.
+       </p>
+      </div>
+     </div>
+
+     <div class="about__copy" data-reveal>
+      <p class="eyebrow">ABOUT ME</p>
+      <h2 class="section__title">A developer who cares about <em>the details.</em></h2>
+      <p class="section__lead">
+       Hi, I&rsquo;m <span data-profile="name">Your Name</span>. I help businesses and
+       creators turn their ideas into websites that look good, load fast and do a real job.
+      </p>
+      <p>
+       I work closely with every client, from the first conversation to launch day and beyond.
+       No confusing jargon, no hidden costs and no disappearing after the site goes live. You
+       get a partner who answers your messages and explains each step in plain words.
+      </p>
+
+      <!-- TODO: change this list to skills you really have. -->
+      <ul class="chips" aria-label="Skills">
+       <li>React</li>
+       <li>JavaScript</li>
+       <li>Node.js</li>
+       <li>UI Design</li>
+       <li>Responsive Layouts</li>
+       <li>Web Performance</li>
+       <li>E-commerce</li>
+       <li>API Integration</li>
+       <li>SEO Basics</li>
+       <li>Website Care</li>
+      </ul>
+
+      <div class="about__actions">
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--dark"
+        data-wa
+        >Let&rsquo;s work together <span aria-hidden="true">&#8599;</span></a
+       >
+       <!-- Your social links from data.js are added here by main.js. -->
+       <div class="about__socials" data-socials></div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== FAQ ===== -->
+   <section class="section" id="faq">
+    <div class="container faq">
+     <div class="faq__intro" data-reveal>
+      <p class="eyebrow">QUESTIONS &amp; ANSWERS</p>
+      <h2 class="section__title">
+       Still have questions? <em>Let&rsquo;s make it clear.</em>
+      </h2>
+      <p class="section__lead">
+       Straight answers on cost, timeline, ownership and support. If your question is not
+       here, send me a message.
+      </p>
+      <a href="#contact" class="btn btn--ghost">Ask me a question</a>
+     </div>
+
+     <!-- The first question is open. main.js opens and closes the others.
+       aria-controls points to the id of the answer below the button. -->
+     <div class="faq__list">
+      <div class="faq__item is-open" data-reveal>
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="true"
+        aria-controls="faq-panel-0"
+       >
+        <span class="faq__no">01</span>
+        <span class="faq__text">How much does a website cost?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-0">
+        <p>
+         A landing page starts from ₦150,000, a full business website from ₦400,000, and a
+         web application from ₦1,500,000. Every project gets a written quote that confirms
+         the scope.
+        </p>
+       </div>
+      </div>
+
+      <div class="faq__item" data-reveal style="transition-delay: 40ms">
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="false"
+        aria-controls="faq-panel-1"
+       >
+        <span class="faq__no">02</span>
+        <span class="faq__text">How long does it take to build?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-1" hidden>
+        <p>
+         A landing page usually takes 5&ndash;7 days. A business website takes 2&ndash;4
+         weeks. The timeline starts when you give me the content, such as text, logos and
+         images.
+        </p>
+       </div>
+      </div>
+
+      <div class="faq__item" data-reveal style="transition-delay: 80ms">
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="false"
+        aria-controls="faq-panel-2"
+       >
+        <span class="faq__no">03</span>
+        <span class="faq__text">Will I own my website?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-2" hidden>
+        <p>
+         Yes. After the final payment you own the code, design files and domain, and I help
+         you set up hosting in your name.
+        </p>
+       </div>
+      </div>
+
+      <div class="faq__item" data-reveal style="transition-delay: 120ms">
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="false"
+        aria-controls="faq-panel-3"
+       >
+        <span class="faq__no">04</span>
+        <span class="faq__text">What do you need from me to start?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-3" hidden>
+        <p>
+         Your logo, the text for each page, any images you already have, and examples of
+         websites you like. If you do not have text yet, I can help you plan it.
+        </p>
+       </div>
+      </div>
+
+      <div class="faq__item" data-reveal style="transition-delay: 160ms">
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="false"
+        aria-controls="faq-panel-4"
+       >
+        <span class="faq__no">05</span>
+        <span class="faq__text">Do you offer support after launch?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-4" hidden>
+        <p>
+         Yes. Every project includes 30 days of free fixes after launch. After that you can
+         join a monthly care plan or ask for changes as they come.
+        </p>
+       </div>
+      </div>
+
+      <div class="faq__item" data-reveal style="transition-delay: 200ms">
+       <button
+        type="button"
+        class="faq__q"
+        aria-expanded="false"
+        aria-controls="faq-panel-5"
+       >
+        <span class="faq__no">06</span>
+        <span class="faq__text">Can you connect payments and other tools?</span>
+        <span class="faq__icon" aria-hidden="true"></span>
+       </button>
+       <div class="faq__a" id="faq-panel-5" hidden>
+        <p>
+         Yes. I can connect Paystack, Flutterwave, WhatsApp, email forms, Google Analytics
+         and other tools. We agree each one before the build starts.
+        </p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- ===== CONTACT (call to action) ===== -->
+   <section class="cta" id="contact">
+    <div class="container cta__inner">
+     <div data-reveal>
+      <p class="eyebrow eyebrow--light">LET&rsquo;S BUILD IT</p>
+      <h2 class="cta__title">A website that works for <em>your business.</em></h2>
+      <p class="cta__lead">
+       Tell me your goals. I will help you agree a clear scope and the next step, with no
+       pressure.
+      </p>
+      <div class="cta__actions">
+       <a
+        href="https://wa.me/2348000000000"
+        target="_blank"
+        rel="noreferrer"
+        class="btn btn--light"
+        data-wa
+        >Start a conversation <span aria-hidden="true">&#8599;</span></a
+       >
+       <!-- data-email: main.js builds the mailto: link from data.js. -->
+       <a href="mailto:hello@example.com" class="btn btn--outline-light" data-email
+        >Send me an email</a
+       >
+      </div>
+      <ul class="cta__points">
+       <li>Clear scope</li>
+       <li>Responsive design</li>
+       <li>Support after launch</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+   <div class="container">
+    <div class="footer__top">
+     <div>
+      <p class="footer__big">Got a project <em>in mind?</em></p>
+      <p class="footer__sub">
+       Tell me what you need. I will help you find a clear plan and the next step.
+      </p>
+     </div>
+     <div class="footer__contact">
+      <a
+       href="mailto:hello@example.com"
+       class="footer__link"
+       data-email
+       data-profile="email"
+       >hello@example.com</a
+      >
+      <a
+       href="https://wa.me/2348000000000"
+       target="_blank"
+       rel="noreferrer"
+       class="footer__link"
+       data-wa
+       >WhatsApp me <span aria-hidden="true">&#8599;</span></a
+      >
+      <p class="footer__time">
+       It is <strong data-time>--:--</strong> in
+       <span data-profile="location">Lagos, Nigeria</span>
+      </p>
+     </div>
+    </div>
+
+    <div class="footer__cols">
+     <div class="footer__brand">
+      <span class="nav__mark" data-profile="initials">YN</span>
+      <p>
+       <span data-profile="role">Web Developer &amp; Designer</span>. Built with HTML, CSS
+       and JavaScript.
+      </p>
+     </div>
+     <div>
+      <h4>Explore</h4>
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#pricing">Pricing</a>
+     </div>
+     <div>
+      <h4>More</h4>
+      <a href="#about">About</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+     </div>
+     <!-- data-socials="arrow" adds your social links from data.js, with an arrow. -->
+     <div data-socials="arrow">
+      <h4>Elsewhere</h4>
+     </div>
+    </div>
+
+    <div class="footer__bottom">
+     <p>
+      &copy; <span data-year>2026</span> <span data-profile="name">Your Name</span>. All
+      rights reserved.
+     </p>
+     <a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
+    </div>
+   </div>
+  </footer>
+
+  <!-- data.js first: main.js uses the "profile" object from it. -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+ </body>
 </html>

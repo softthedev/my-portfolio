@@ -11,9 +11,9 @@ Five projects. Not fifteen. One at a time, in this order.
 
 My portfolio is one landing page with placeholder text. That is not enough by itself, but it must be clean before anyone sees it.
 
-- [ ] Replace "Your Name", "YN", `hello@example.com`, `2348000000000` in `src/data/portfolio.js` with my real details.
+- [ ] Replace "Your Name", "YN", `hello@example.com`, `2348000000000` in `js/data.js` with my real details. Also change the TODO texts in `index.html` (hero numbers, services, projects, prices, FAQ).
 - [ ] Replace the 6 sample projects with real work. Until I have 4 real ones, show fewer, not fake ones.
-- [ ] Replace the gradient previews with real screenshots of my projects.
+- [ ] Replace the gradient previews with real screenshots of my projects (add an image with CSS or inside the card in `index.html`).
 - [ ] Put a live link to my portfolio on my GitHub profile and LinkedIn.
 - [ ] Delete or fix any claim I cannot prove (for example "30+ projects" or "4 years").
 
